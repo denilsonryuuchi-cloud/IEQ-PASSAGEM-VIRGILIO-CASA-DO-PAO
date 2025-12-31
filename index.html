@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEQ Passagem Virgílio - Tabernáculo Casa do Pão - Feliz 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --gold: #D4AF37;
+            --brown: #8B4513;
+            --bread: #F5DEB3;
+            --white: #FFFFFF;
+            --light-gold: #FFD700;
+            --dark-bg: #1a1200;
+            --light-bg: rgba(255, 255, 255, 0.05);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #2c2000 50%, #3d2c00 100%);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Efeito de luz celestial */
+        .heaven-light {
+            position: fixed;
+            top: -50vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, rgba(245, 222, 179, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            animation: lightPulse 8s infinite alternate;
+        }
+        
+        @keyframes lightPulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        /* Partículas de pão (farinha) */
+        .bread-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .bread-particle {
+            position: absolute;
+            background: var(--bread);
+            border-radius: 50%;
+            animation: breadFloat 15s infinite linear;
+            opacity: 0.3;
+        }
+        
+        @keyframes breadFloat {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* Header celestial */
+        .heavenly-header {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(26, 18, 0, 0.9) 0%, transparent 100%);
+        }
+        
+        /* ÁREA PARA A FOTO DA IGREJA */
+        .church-photo-container {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .church-photo-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.3), rgba(212, 175, 55, 0.2));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--bread);
+            font-size: 1.2rem;
+        }
+        
+        .church-photo-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+        
+        .church-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.8),
+                0 0 60px rgba(139, 69, 19, 0.6);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            position: relative;
+            animation: glow 3s infinite alternate;
+            line-height: 1.2;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(139, 69, 19, 0.6); }
+            100% { text-shadow: 0 0 40px rgba(212, 175, 55, 1), 0 0 80px rgba(139, 69, 19, 0.8); }
+        }
+        
+        .church-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--bread);
+            margin-bottom: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .church-address {
+            font-style: italic;
+            color: #CBD5E1;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 1rem auto;
+            padding: 1rem;
+            border: 1px solid rgba(245, 222, 179, 0.3);
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 10px;
+        }
+        
+        /* CONTADOR DE ANO NOVO */
+        .countdown-container {
+            background: rgba(139, 69, 19, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .countdown-title {
+            font-size: 1.8rem;
+            color: var(--bread);
+            margin-bottom: 1.5rem;
+        }
+        
+        .countdown-box {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-unit {
+            background: rgba(212, 175, 55, 0.15);
+            border-radius: 15px;
+            padding: 1.5rem;
+            min-width: 120px;
+        }
+        
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            color: var(--bread);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Container principal */
+        .heavenly-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Card de mensagem principal */
+        .blessing-card {
+            background: linear-gradient(145deg, rgba(139, 69, 19, 0.3), rgba(212, 175, 55, 0.2));
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            padding: 4rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                inset 0 0 50px rgba(212, 175, 55, 0.1);
+        }
+        
+        .blessing-card::before {
+            content: '🍞';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+        
+        .blessing-card::after {
+            content: '✝️';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+        
+        .new-year-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--light-gold);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .new-year-title::before,
+        .new-year-title::after {
+            content: '🎉';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+        
+        .new-year-title::before { left: -50px; }
+        .new-year-title::after { right: -50px; }
+        
+        .message-content {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #E2E8F0;
+        }
+        
+        .highlight {
+            color: var(--light-gold);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        /* Seção do culto especial */
+        .service-announcement {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(139, 69, 19, 0.1));
+            border: 3px solid var(--light-gold);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-announcement::before {
+            content: '🕊️';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 2.5rem;
+            opacity: 0.3;
+        }
+        
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--light-gold);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-time {
+            font-size: 4rem;
+            color: var(--white);
+            background: rgba(212, 175, 55, 0.2);
+            padding: 1rem 3rem;
+            border-radius: 15px;
+            display: inline-block;
+            margin: 1.5rem 0;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); }
+        }
+        
+        /* Horários de cultos DETALHADOS */
+        .service-schedule {
+            background: linear-gradient(135deg, rgba(245, 222, 179, 0.1), rgba(139, 69, 19, 0.05));
+            border: 2px solid var(--bread);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+        }
+        
+        .schedule-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--bread);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .schedule-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--bread), transparent);
+        }
+        
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .schedule-day {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(245, 222, 179, 0.2);
+        }
+        
+        .schedule-day:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .day-name {
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        
+        .day-theme {
+            font-size: 1.3rem;
+            color: var(--bread);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .day-times {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .day-time {
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 700;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.8rem;
+            border-radius: 10px;
+        }
+        
+        .day-note {
+            font-size: 1rem;
+            color: #CBD5E1;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Projeto de Vida DETALHADO */
+        .life-project {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(52, 152, 219, 0.1));
+            border: 2px solid #2ECC71;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .life-project::before {
+            content: '📅';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+        
+        .life-project::after {
+            content: '🙏';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+        
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #2ECC71;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-theme {
+            font-size: 2.5rem;
+            color: var(--light-gold);
+            background: rgba(46, 204, 113, 0.1);
+            padding: 1.5rem 3rem;
+            border-radius: 15px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-weight: 700;
+            font-style: italic;
+            text-align: center;
+            width: 100%;
+            border: 2px dashed rgba(46, 204, 113, 0.3);
+        }
+        
+        .project-dates {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .project-date {
+            background: rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            min-width: 250px;
+        }
+        
+        .date-label {
+            font-size: 1.2rem;
+            color: var(--bread);
+            margin-bottom: 0.5rem;
+        }
+        
+        .date-value {
+            font-size: 2rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+        
+        .project-details {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .detail-icon {
+            font-size: 2rem;
+            color: #2ECC71;
+            min-width: 40px;
+        }
+        
+        .detail-text {
+            font-size: 1.3rem;
+            color: #E2E8F0;
+            line-height: 1.6;
+        }
+        
+        .highlight-green {
+            color: #2ECC71;
+            font-weight: 700;
+        }
+        
+        .months-intercession {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .month-card {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .month-number {
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        
+        .month-range {
+            font-size: 1rem;
+            color: var(--bread);
+        }
+        
+        /* Liderança */
+        .leadership-section {
+            margin: 4rem 0;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .leader-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .leader-card::before {
+            content: '🙏';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0.2;
+            font-size: 1.5rem;
+        }
+        
+        .leader-rank {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--light-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .leader-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--gold), var(--brown));
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .leader-name {
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .leader-role {
+            color: var(--light-gold);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .leader-verse {
+            font-style: italic;
+            color: #94A3B8;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Rodapé celestial */
+        .heavenly-footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            background: linear-gradient(180deg, transparent, rgba(26, 18, 0, 0.8));
+        }
+        
+        .footer-blessing {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--light-gold);
+            margin-bottom: 2rem;
+        }
+        
+        .contact-info {
+            background: rgba(139, 69, 19, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .copyright {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .church-name { font-size: 2.8rem; }
+            .new-year-title { font-size: 3rem; }
+            .church-photo-placeholder { height: 350px; }
+        }
+        
+        @media (max-width: 768px) {
+            .church-name { 
+                font-size: 2.2rem;
+                line-height: 1.2;
+            }
+            
+            .church-subtitle { font-size: 1.8rem; }
+            .new-year-title { font-size: 2.5rem; }
+            .new-year-title::before,
+            .new-year-title::after { display: none; }
+            
+            .blessing-card,
+            .service-announcement {
+                padding: 2rem 1.5rem;
+                margin: 2rem 0;
+            }
+            
+            .service-time { font-size: 3rem; }
+            .project-theme { font-size: 2rem; padding: 1rem 1.5rem; }
+            .project-dates { flex-direction: column; align-items: center; }
+            .project-date { min-width: 100%; }
+            
+            .leadership-grid,
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .countdown-unit {
+                min-width: 100px;
+                padding: 1rem;
+            }
+            
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+            
+            .church-photo-placeholder {
+                height: 300px;
+                font-size: 1rem;
+            }
+            
+            .church-photo-placeholder i {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .church-name { font-size: 1.8rem; }
+            .church-subtitle { font-size: 1.5rem; }
+            .new-year-title { font-size: 2rem; }
+            .service-time { font-size: 2.5rem; padding: 0.8rem 1.5rem; }
+            .project-theme { font-size: 1.8rem; }
+            
+            .countdown-box {
+                gap: 1rem;
+            }
+            
+            .countdown-unit {
+                min-width: 80px;
+                padding: 0.8rem;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+            
+            .church-photo-placeholder {
+                height: 250px;
+                font-size: 0.9rem;
+                padding: 1rem;
+            }
+            
+            .church-photo-placeholder i {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Animações de entrada */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Efeito de luz dourada */
+        .golden-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(245, 222, 179, 0.15), transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(139, 69, 19, 0.1), transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Efeitos visuais -->
+    <div class="heaven-light"></div>
+    <div class="bread-particles" id="particles"></div>
+    <div class="golden-light"></div>
+    
+    <!-- Cabeçalho Celestial com FOTO -->
+    <header class="heavenly-header">
+        <!-- ÁREA DA FOTO DA IGREJA -->
+	<img src="https://drive.google.com/file/d/1jtaxJvmG11K9fDZBz6AcsVuLIb3lvHjr/view?usp=drive_link" 
+  	   alt="IEQ Passagem Virgílio - Tabernáculo Casa do Pão" 
+   	  style="width:100%; height:auto; display:block;">
+               
+        <h1 class="church-name">IEQ PASSAGEM VIRGÍLIO</h1>
+        <p class="church-subtitle">Tabernáculo Casa do Pão - Alimento para Belém</p>
+        
+        <div class="church-address">
+            <i class="fas fa-map-marker-alt"></i> 
+            Avenida João Paulo II, n° 51, altos<br>
+            Entre avenida Doutor Freitas e Passagem Virgílio<br>
+            Cutió-Utinga, Belém - Pará
+        </div>
+        
+        <!-- Contador para Ano Novo 2026 -->
+        <div class="countdown-container fade-in">
+            <h2 class="countdown-title">⏳ CONTAGEM REGRESSIVA PARA 2026 ⏳</h2>
+            <div class="countdown-box">
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Dias</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; color: var(--bread); font-size: 1.2rem;">
+                Preparando nossos corações para um novo tempo com Deus!
+            </p>
+        </div>
+    </header>
+    
+    <!-- Container Principal -->
+    <div class="heavenly-container">
+        <!-- Mensagem de Ano Novo -->
+        <div class="blessing-card fade-in">
+            <h2 class="new-year-title">NOVO TEMPO, NOVA COLHEITA!</h2>
+            
+            <div class="message-content">
+                <p>Amada família do <span class="highlight">Tabernáculo Casa do Pão</span>,</p>
+                
+                <p>Com corações transbordantes de gratidão, desejamos a cada um de vocês um <span class="highlight">2026 repleto da graça e provisão divina</span>!</p>
+                
+                <p>Assim como o pão alimenta o corpo, que a Palavra de Deus seja o alimento diário de nossas almas neste novo ano!</p>
+                
+                <p>Que 2026 seja marcado por colheitas abundantes, multiplicação dos dons, e uma fome ainda maior pela presença do Senhor!</p>
+                
+                <p style="font-size: 1.6rem; color: var(--light-gold); margin-top: 2rem;">
+                    "Jesus respondeu: Está escrito: Nem só de pão viverá o homem, mas de toda palavra que procede da boca de Deus."<br>
+                    <em style="font-size: 1.2rem;">Mateus 4:4</em>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Convite para o Culto da Virada -->
+        <div class="service-announcement fade-in">
+            <h2 class="service-title">🎇 CULTO DA VIRADA ESPECIAL 🎇</h2>
+            <p style="font-size: 1.5rem; margin-bottom: 1rem;">Venha consagrar o início de 2026 na Casa de Deus!</p>
+            
+            <div class="service-time">
+                <i class="fas fa-clock"></i> 22:00 HS
+            </div>
+            
+            <p style="font-size: 1.3rem; margin-top: 1.5rem;">
+                <strong>Local:</strong> IEQ Passagem Virgílio - Tabernáculo Casa do Pão<br>
+                <strong>Data:</strong> 31 de Dezembro de 2025<br>
+                <strong>Traje:</strong> Especial para a ocasião
+            </p>
+            
+            <p style="font-size: 1.4rem; color: var(--light-gold); margin-top: 2rem; font-weight: 600;">
+                Vamos juntos adorar a Deus pela passagem do ano e consagrar 2026 aos pés do Senhor!
+            </p>
+        </div>
+        
+        <!-- HORÁRIOS DOS CULTOS 2026 - COMPLETO -->
+        <div class="service-schedule fade-in">
+            <h2 class="schedule-title">📅 PROGRAMAÇÃO 2026 - TABERNÁCULO CASA DO PÃO</h2>
+            <p style="text-align: center; color: var(--bread); margin-bottom: 2rem; font-size: 1.2rem;">
+                "Não deixemos de congregar-nos, como é costume de alguns..." - Hebreus 10:25
+            </p>
+            
+            <div class="schedule-grid">
+                <!-- DOMINGO -->
+                <div class="schedule-day">
+                    <div class="day-name">DOMINGO</div>
+                    <div class="day-theme">Culto da Família</div>
+                    <div class="day-times">
+                        <div class="day-time">07:50 HS</div>
+                        <div class="day-time">18:00 HS</div>
+                    </div>
+                    <div class="day-note">
+                        Celebração familiar - Traga toda sua família!
+                    </div>
+                </div>
+                
+                <!-- TERÇA-FEIRA -->
+                <div class="schedule-day">
+                    <div class="day-name">TERÇA-FEIRA</div>
+                    <div class="day-theme">Corredor dos Milagres</div>
+                    <div class="day-times">
+                        <div class="day-time">19:00 HS</div>
+                    </div>
+                    <div class="day-note">
+                        Venha receber seu milagre - Jesus ainda faz milagres!
+                    </div>
+                </div>
+                
+                <!-- QUARTA-FEIRA -->
+                <div class="schedule-day">
+                    <div class="day-name">QUARTA-FEIRA</div>
+                    <div class="day-theme">Busca do Espírito Santo</div>
+                    <div class="day-times">
+                        <div class="day-time">19:00 HS</div>
+                    </div>
+                    <div class="day-note">
+                        Buscando a plenitude do Espírito Santo
+                    </div>
+                </div>
+                
+                <!-- SEXTA-FEIRA -->
+                <div class="schedule-day">
+                    <div class="day-name">SEXTA-FEIRA</div>
+                    <div class="day-theme">Culto de Libertação</div>
+                    <div class="day-times">
+                        <div class="day-time">19:00 HS</div>
+                    </div>
+                    <div class="day-note">
+                        Quebra de jugos e libertação em nome de Jesus
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem; color: var(--gold); font-weight: 600; font-size: 1.3rem;">
+                ✨ Todos os cultos semanais às 19:00 horas (com exceção do domingo) ✨
+            </p>
+        </div>
+        
+        <!-- PROJETO DE VIDA 2026 - DETALHADO -->
+        <div class="life-project fade-in">
+            <h2 class="project-title">📅 PROJETO DE VIDA 2026</h2>
+            
+            <div class="project-theme">
+                "AVANTE E SEM PARAR"
+            </div>
+            
+            <div class="project-dates">
+                <div class="project-date">
+                    <div class="date-label">INÍCIO</div>
+                    <div class="date-value">02 de Janeiro</div>
+                    <div style="color: var(--bread); margin-top: 0.5rem;">Sexta-feira</div>
+                </div>
+                
+                <div class="project-date">
+                    <div class="date-label">HORÁRIO</div>
+                    <div class="date-value">19:00 HS</div>
+                    <div style="color: var(--bread); margin-top: 0.5rem;">NÃO FIQUE DE FORA!</div>
+                </div>
+                
+                <div class="project-date">
+                    <div class="date-label">TÉRMINO</div>
+                    <div class="date-value">Domingo da Ceia</div>
+                    <div style="color: var(--bread); margin-top: 0.5rem;">11/01/2026</div>
+                </div>
+            </div>
+            
+            <div class="project-details">
+                <div class="detail-item">
+                    <div class="detail-icon">🎯</div>
+                    <div class="detail-text">
+                        <span class="highlight-green">Cada reunião</span> vai interceder por 
+                        <span class="highlight-green">2 meses específicos</span> do ano de 2026, cobrindo todo o ano em oração!
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">🤝</div>
+                    <div class="detail-text">
+                        <span class="highlight-green">Não há inscrições</span> - Todos os irmãos e irmãs estão convidados a participar!
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">🙏</div>
+                    <div class="detail-text">
+                        Um tempo especial de <span class="highlight-green">crescimento espiritual</span>, 
+                        <span class="highlight-green">cura interior</span> e <span class="highlight-green">transformação de vida</span>!
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">⏳</div>
+                    <div class="detail-text">
+                        <span class="highlight-green">6 reuniões especiais</span> que vão cobrir os 
+                        <span class="highlight-green">12 meses de 2026</span> em intercessão!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MESES DE INTERCESSÃO -->
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <h3 style="color: var(--gold); font-size: 1.8rem; margin-bottom: 1.5rem;">📆 MESES DE INTERCESSÃO 2026</h3>
+                <div class="months-intercession">
+                    <div class="month-card">
+                        <div class="month-number">1ª Reunião</div>
+                        <div class="month-range">Janeiro & Fevereiro</div>
+                    </div>
+                    <div class="month-card">
+                        <div class="month-number">2ª Reunião</div>
+                        <div class="month-range">Março & Abril</div>
+                    </div>
+                    <div class="month-card">
+                        <div class="month-number">3ª Reunião</div>
+                        <div class="month-range">Maio & Junho</div>
+                    </div>
+                    <div class="month-card">
+                        <div class="month-number">4ª Reunião</div>
+                        <div class="month-range">Julho & Agosto</div>
+                    </div>
+                    <div class="month-card">
+                        <div class="month-number">5ª Reunião</div>
+                        <div class="month-range">Setembro & Outubro</div>
+                    </div>
+                    <div class="month-card">
+                        <div class="month-number">6ª Reunião</div>
+                        <div class="month-range">Novembro & Dezembro</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; font-size: 1.4rem; color: #2ECC71; margin-top: 2.5rem; font-weight: 600;">
+                ✨ Venha fazer parte deste mover de Deus para 2026! ✨
+            </p>
+        </div>
+        
+        <!-- Liderança Principal -->
+        <div class="leadership-section fade-in">
+            <h2 class="section-title">🙏 LIDERANÇA ESPIRITUAL</h2>
+            
+            <div class="leadership-grid">
+                <!-- Pastor Titular -->
+                <div class="leader-card">
+                    <div class="leader-rank">PASTOR TITULAR</div>
+                    <div class="leader-icon">👨‍💼</div>
+                    <h3 class="leader-name">Pr. Raimundo Otávio</h3>
+                    <p class="leader-role">Guia Espiritual Principal</p>
+                    <p class="leader-verse">"Apascenta as minhas ovelhas" - João 21:17</p>
+                </div>
+                
+                <!-- Pastora Auxiliar 1 -->
+                <div class="leader-card">
+                    <div class="leader-rank">PASTORA AUXILIAR</div>
+                    <div class="leader-icon">👩‍💼</div>
+                    <h3 class="leader-name">Pra. Maria do Socorro França</h3>
+                    <p class="leader-role">Auxiliar Pastoral</p>
+                    <p class="leader-verse">"A mulher virtuosa é a coroa do seu marido" - Provérbios 12:4</p>
+                </div>
+                
+                <!-- Pastora Auxiliar 2 -->
+                <div class="leader-card">
+                    <div class="leader-rank">PASTORA AUXILIAR</div>
+                    <div class="leader-icon">👩‍🏫</div>
+                    <h3 class="leader-name">Pra. Maria Marlete</h3>
+                    <p class="leader-role">Auxiliar Pastoral</p>
+                    <p class="leader-verse">"Servi uns aos outros" - Gálatas 5:13</p>
+                </div>
+                
+                <!-- Pastora Auxiliar 3 -->
+                <div class="leader-card">
+                    <div class="leader-rank">PASTORA AUXILIAR</div>
+                    <div class="leader-icon">👩‍⚖️</div>
+                    <h3 class="leader-name">Pra. Helena</h3>
+                    <p class="leader-role">Auxiliar Pastoral</p>
+                    <p class="leader-verse">"Tudo posso naquele que me fortalece" - Filipenses 4:13</p>
+                </div>
+            </div>
+            
+            <!-- Segunda linha de liderança -->
+            <div class="leadership-grid" style="margin-top: 2rem;">
+                <!-- Mestres -->
+                <div class="leader-card">
+                    <div class="leader-rank">MESTRE</div>
+                    <div class="leader-icon">📚</div>
+                    <h3 class="leader-name">Mestre Denilson Rodrigues</h3>
+                    <p class="leader-role">Ensino e Doutrina</p>
+                    <p class="leader-verse">"Examinai as Escrituras" - João 5:39</p>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-rank">MESTRE</div>
+                    <div class="leader-icon">🎓</div>
+                    <h3 class="leader-name">Mestre Gabriel Rebelo</h3>
+                    <p class="leader-role">Ensino e Doutrina</p>
+                    <p class="leader-verse">"Ensina a criança no caminho" - Provérbios 22:6</p>
+                </div>
+                
+                <!-- Missionários -->
+                <div class="leader-card">
+                    <div class="leader-rank">MISSIONÁRIOS</div>
+                    <div class="leader-icon">🌍</div>
+                    <h3 class="leader-name">André e Natália</h3>
+                    <p class="leader-role">Evangelismo e Missões</p>
+                    <p class="leader-verse">"Ide por todo o mundo" - Marcos 16:15</p>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-rank">MISSIONÁRIA</div>
+                    <div class="leader-icon">✝️</div>
+                    <h3 class="leader-name">Missionária Sandra Eymard</h3>
+                    <p class="leader-role">Evangelismo e Missões</p>
+                    <p class="leader-verse">"Eis-me aqui, envia-me a mim" - Isaías 6:8</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ministérios Especiais -->
+        <div class="leadership-section fade-in">
+            <h2 class="section-title">🎵 MINISTÉRIOS DA IGREJA</h2>
+            
+            <div class="leadership-grid">
+                <!-- Coral -->
+                <div class="leader-card">
+                    <div class="leader-rank">CORAL</div>
+                    <div class="leader-icon">🎤</div>
+                    <h3 class="leader-name">Coral Rosas de Saron</h3>
+                    <p class="leader-role">Ministério de Louvor e Adoração</p>
+                    <p class="leader-verse">"Cantai ao Senhor um cântico novo" - Salmos 96:1</p>
+                </div>
+                
+                <!-- Diaconato -->
+                <div class="leader-card">
+                    <div class="leader-rank">DIACONATO</div>
+                    <div class="leader-icon">🤝</div>
+                    <h3 class="leader-name">Grupo do Diaconato</h3>
+                    <p class="leader-role">Serviço e Assistência</p>
+                    <p class="leader-verse">"Servi uns aos outros" - 1 Pedro 4:10</p>
+                </div>
+                
+                <!-- Todos os Líderes de Departamento -->
+                <div class="leader-card">
+                    <div class="leader-rank">LÍDERES</div>
+                    <div class="leader-icon">👥</div>
+                    <h3 class="leader-name">Líderes de Departamentos</h3>
+                    <p class="leader-role">Várias Áreas de Atuação</p>
+                    <p class="leader-verse">"Cada um exerça o dom que recebeu" - 1 Pedro 4:10</p>
+                </div>
+                
+                <!-- Toda a Membresia -->
+                <div class="leader-card">
+                    <div class="leader-rank">FAMÍLIA</div>
+                    <div class="leader-icon">❤️</div>
+                    <h3 class="leader-name">Toda a Amada Membresia</h3>
+                    <p class="leader-role">Corpo de Cristo</p>
+                    <p class="leader-verse">"Vós sois o corpo de Cristo" - 1 Coríntios 12:27</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bênção Final -->
+        <div class="blessing-card fade-in" style="margin-top: 4rem;">
+            <h2 class="new-year-title">BÊNÇÃO PARA 2026</h2>
+            
+            <div class="message-content" style="font-size: 1.5rem;">
+                <p>Que em 2026, <span class="highlight">cada família do Tabernáculo Casa do Pão</span> experimente:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                    <div style="background: rgba(212, 175, 55, 0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem;">🍞</div>
+                        <strong>ALIMENTO ESPIRITUAL</strong><br>
+                        Fome da Palavra
+                    </div>
+                    
+                    <div style="background: rgba(139, 69, 19, 0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 2rem; color: var(--brown); margin-bottom: 0.5rem;">💧</div>
+                        <strong>ÁGUA VIVA</strong><br>
+                        Refrigério da alma
+                    </div>
+                    
+                    <div style="background: rgba(46, 204, 113, 0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 2rem; color: #2ECC71; margin-bottom: 0.5rem;">⚡</div>
+                        <strong>UNÇÃO RENOVADA</strong><br>
+                        Poder do Espírito
+                    </div>
+                    
+                    <div style="background: rgba(52, 152, 219, 0.1); padding: 1.5rem; border-radius: 15px;">
+                        <div style="font-size: 2rem; color: #3498db; margin-bottom: 0.5rem;">✨</div>
+                        <strong>COLHEITA ABUNDANTE</strong><br>
+                        Frutos do ministério
+                    </div>
+                </div>
+                
+                <p style="margin-top: 2rem;">
+                    Que 2026 seja o ano de <span class="highlight">"Avante e sem parar"</span> na presença de Deus!
+                </p>
+                
+                <p style="font-size: 1.8rem; color: var(--light-gold); margin-top: 2rem; font-weight: 700;">
+                    "O Senhor te abençoe e te guarde; o Senhor faça resplandecer o seu rosto sobre ti e tenha misericórdia de ti; o Senhor sobre ti levante o seu rosto e te dê a paz."<br>
+                    <em style="font-size: 1.2rem;">Números 6:24-26</em>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rodapé Celestial -->
+    <footer class="heavenly-footer fade-in">
+        <p class="footer-blessing">Que Deus abençoe ricamente cada vida!</p>
+        
+        <div class="contact-info">
+            <p style="font-size: 1.3rem; margin-bottom: 1rem;">
+                <strong>IEQ PASSAGEM VIRGÍLIO</strong><br>
+                <span style="color: var(--light-gold);">Tabernáculo Casa do Pão - Alimento para Belém</span>
+            </p>
+            
+            <p style="color: #CBD5E1; margin-bottom: 1rem;">
+                <i class="fas fa-map-marker-alt"></i> Avenida João Paulo II, n° 51, altos<br>
+                Entre avenida Doutor Freitas e Passagem Virgílio<br>
+                Cutió-Utinga, Belém - Pará
+            </p>
+            
+            <p style="color: var(--bread); margin-top: 1.5rem; font-style: italic;">
+                "Jesus disse: Eu sou o pão da vida; aquele que vem a mim não terá fome, e quem crê em mim nunca terá sede."<br>
+                <strong>João 6:35</strong>
+            </p>
+        </div>
+        
+        <p class="copyright">
+            © 2025 IEQ Passagem Virgílio - Tabernáculo Casa do Pão. Todos os direitos reservados.<br>
+            "A minha graça te basta, porque o poder se aperfeiçoa na fraqueza." - 2 Coríntios 12:9
+        </p>
+    </footer>
+
+    <script>
+        // Criar partículas de farinha/pão
+        function createBreadParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 60;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'bread-particle';
+                
+                // Tamanho e posição aleatórios
+                const size = Math.random() * 8 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Cor aleatória (tons de pão/farinha)
+                const colors = ['#F5DEB3', '#DEB887', '#D2B48C', '#F0E68C', '#FFF8DC'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Animação personalizada
+                const duration = 10 + Math.random() * 20;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // CONTADOR PARA ANO NOVO 2026
+        function updateCountdown() {
+            // Data alvo: 1 de janeiro de 2026, 00:00
+            const targetDate = new Date('January 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+            
+            // Se já passou da data alvo
+            if (timeLeft < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            // Calcular dias, horas, minutos e segundos
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            // Atualizar os elementos
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Animar elementos com atraso
+        function animateElements() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+            });
+        }
+        
+        // Efeito de texto digitando
+        function typeWriterEffect() {
+            const title = document.querySelector('.church-name');
+            const text = title.textContent;
+            title.textContent = '';
+            let i = 0;
+            
+            function type() {
+                if (i < text.length) {
+                    title.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, 100);
+                }
+            }
+            
+            setTimeout(type, 1000);
+        }
+        
+        // Criar estrelas piscantes
+        function createTwinklingStars() {
+            const container = document.querySelector('.bread-particles');
+            const starCount = 20;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.background = 'white';
+                star.style.borderRadius = '50%';
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.opacity = '0.3';
+                star.style.animation = `twinkle ${2 + Math.random() * 3}s infinite alternate`;
+                
+                // Adicionar animação de piscar
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes twinkle {
+                        0%, 100% { opacity: 0.1; transform: scale(1); }
+                        50% { opacity: 0.8; transform: scale(1.2); }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // Compartilhar bênção
+        function setupShareButton() {
+            const shareBtn = document.createElement('button');
+            shareBtn.innerHTML = '📢 Compartilhar Esta Bênção';
+            shareBtn.style.position = 'fixed';
+            shareBtn.style.bottom = '20px';
+            shareBtn.style.right = '20px';
+            shareBtn.style.background = 'linear-gradient(45deg, #D4AF37, #8B4513)';
+            shareBtn.style.color = '#F5DEB3';
+            shareBtn.style.border = 'none';
+            shareBtn.style.padding = '15px 25px';
+            shareBtn.style.borderRadius = '50px';
+            shareBtn.style.fontWeight = 'bold';
+            shareBtn.style.cursor = 'pointer';
+            shareBtn.style.zIndex = '1000';
+            shareBtn.style.boxShadow = '0 5px 15px rgba(139, 69, 19, 0.4)';
+            shareBtn.style.fontFamily = 'Montserrat, sans-serif';
+            
+            shareBtn.addEventListener('click', () => {
+                const shareText = `🍞 BÊNÇÃO DE ANO NOVO - IEQ PASSAGEM VIRGÍLIO 🍞\n\nTabernáculo Casa do Pão - Alimento para Belém\n\nQue 2026 seja repleto das bênçãos de Deus para você e sua família!\n\n"Jesus é o pão da vida!" - João 6:35\n\nVenha cultuar conosco!\n\n#IEQPassagemVirgilio #TabernáculoCasaDoPão #Feliz2026`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Bênção de Ano Novo - IEQ Passagem Virgílio',
+                        text: shareText,
+                        url: window.location.href
+                    });
+                } else {
+                    navigator.clipboard.writeText(shareText)
+                        .then(() => alert('Bênção copiada! Compartilhe com seus amigos e familiares! 📖✨'))
+                        .catch(() => alert('Texto copiado para compartilhar!'));
+                }
+            });
+            
+            document.body.appendChild(shareBtn);
+        }
+        
+        // Inicializar tudo quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            createBreadParticles();
+            createTwinklingStars();
+            animateElements();
+            typeWriterEffect();
+            setupShareButton();
+            
+            // Inicializar contador
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Efeito inicial
+            setTimeout(() => {
+                document.querySelector('.heavenly-header').style.animation = 'fadeInUp 1.5s ease forwards';
+            }, 500);
+            
+            // Log no console
+            console.log('🍞 IEQ Passagem Virgílio - Tabernáculo Casa do Pão 🍞');
+            console.log('🙏 Que Deus abençoe ricamente cada visitante!');
+            console.log('🎊 Feliz 2026 - Ano de "Avante e sem parar"!');
+        });
+        
+        // Efeito de rolagem suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
